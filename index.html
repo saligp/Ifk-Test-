@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IFK-Web-App – Erreichbarkeitstest</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, -apple-system, Segoe UI, sans-serif; }
+    body { margin: 0; background: #f3f5f8; color: #172033; }
+    main { max-width: 720px; margin: 48px auto; padding: 28px; background: white; border-radius: 16px; box-shadow: 0 8px 28px #15223814; }
+    h1 { margin-top: 0; font-size: 1.65rem; }
+    .intro { color: #4b5565; line-height: 1.55; }
+    .item { display: flex; justify-content: space-between; gap: 20px; padding: 14px 0; border-bottom: 1px solid #e8ebf0; }
+    .status { font-weight: 650; white-space: nowrap; }
+    .ok { color: #167447; } .warn { color: #946200; } .neutral { color: #536174; }
+    .notice { margin-top: 22px; padding: 14px 16px; background: #f1f5fb; border-radius: 10px; line-height: 1.5; }
+    button { margin-top: 20px; border: 0; border-radius: 9px; padding: 11px 16px; background: #1d4ed8; color: white; font: inherit; cursor: pointer; }
+    small { color: #5b6575; display: block; margin-top: 20px; line-height: 1.5; }
+    code { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>IFK-Web-App – Erreichbarkeitstest</h1>
+  <p class="intro">Diese neutrale Testseite prüft nur, ob diese Webseite im Browser geladen werden kann und welche grundlegenden Browserfunktionen verfügbar sind. Es werden keine Formulareingaben erhoben und keine Daten an einen Server gesendet.</p>
+  <section aria-label="Testergebnisse">
+    <div class="item"><span>Webseite wurde geladen</span><span class="status ok" id="loaded">JA</span></div>
+    <div class="item"><span>HTTPS-Verbindung</span><span class="status" id="https">Wird geprüft …</span></div>
+    <div class="item"><span>JavaScript im Browser</span><span class="status ok">AKTIV</span></div>
+    <div class="item"><span>Spracherkennung im Browser verfügbar</span><span class="status" id="speech">Wird geprüft …</span></div>
+    <div class="item"><span>Browser</span><span class="status neutral" id="browser">Wird geprüft …</span></div>
+  </section>
+  <div class="notice" id="summary">Wenn du diese Seite lesen kannst, ist zumindest diese Testadresse von deinem Gerät aus erreichbar. Das beweist noch nicht, dass später auch die KI-Schnittstelle oder andere Dienste erreichbar sind.</div>
+  <button type="button" onclick="location.reload()">Test erneut ausführen</button>
+  <small>Datenschutzhinweis: Diese Seite enthält keine Analyse- oder Tracking-Skripte, keine Cookies und keine Eingabefelder. Bitte keine dienstlichen oder personenbezogenen Daten auf einer Testseite eingeben.</small>
+</main>
+<script>
+  const httpsEl = document.getElementById('https');
+  httpsEl.textContent = location.protocol === 'https:' ? 'JA' : 'NEIN';
+  httpsEl.className = 'status ' + (location.protocol === 'https:' ? 'ok' : 'warn');
+
+  const hasSpeech = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  const speechEl = document.getElementById('speech');
+  speechEl.textContent = hasSpeech ? 'VORHANDEN' : 'NICHT ERKANNT';
+  speechEl.className = 'status ' + (hasSpeech ? 'ok' : 'neutral');
+
+  const ua = navigator.userAgent;
+  let browser = 'Nicht eindeutig erkannt';
+  if (/Edg\//.test(ua)) browser = 'Microsoft Edge';
+  else if (/Chrome\//.test(ua)) browser = 'Google Chrome';
+  else if (/Firefox\//.test(ua)) browser = 'Mozilla Firefox';
+  else if (/Safari\//.test(ua)) browser = 'Safari';
+  document.getElementById('browser').textContent = browser;
+</script>
+</body>
+</html>
